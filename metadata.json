@@ -1,0 +1,8 @@
+{
+  "name": "Lukulu Group",
+  "description": "Label, Store, Tech",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
