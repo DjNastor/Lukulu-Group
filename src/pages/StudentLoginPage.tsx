@@ -20,7 +20,7 @@ const publicSiteUrl = import.meta.env.VITE_PUBLIC_SITE_URL?.trim().replace(/\/$/
 
 function getStudentRedirectUrl(redirectPath?: string | null) {
   const origin = publicSiteUrl || window.location.origin;
-  const target = redirectPath && redirectPath.startsWith('/') ? redirectPath : '/student';
+  const target = redirectPath && redirectPath.startsWith('/') ? redirectPath : '/account';
   return `${origin}${target}`;
 }
 
@@ -69,7 +69,7 @@ export function StudentLoginPage() {
     try {
       await googleDriveSignIn();
       const target =
-        redirectTarget && redirectTarget.startsWith('/') ? redirectTarget : '/student';
+        redirectTarget && redirectTarget.startsWith('/') ? redirectTarget : '/account';
       navigate(target);
     } catch (err) {
       setGoogleError(
@@ -85,8 +85,8 @@ export function StudentLoginPage() {
   return (
     <>
       <DocumentTitle
-        title="Student Login"
-        description="Sign in to your private Lukulu Academy student account."
+        title="My Account Sign In"
+        description="Sign in to your shared Lukulu Recordings customer account for Record Label submissions, Academy progress, Store orders and billing."
         noIndex
       />
       <section className="auth-page signal-section" aria-labelledby="student-login-title">
@@ -94,24 +94,24 @@ export function StudentLoginPage() {
           <aside className="auth-brand">
             <picture>
               <source srcSet="/lar-brand-mark.webp" type="image/webp" />
-              <img src="/lar-brand-mark.png" alt="Lukulu Academy & Recordings" width="768" height="768" />
+              <img src="/lar-brand-mark.png" alt="Lukulu Recordings" width="768" height="768" />
             </picture>
             <div>
-              <p className="console-label">ENROLLED STUDENT ACCESS</p>
-              <strong>Learn. Build. Release.</strong>
+              <p className="console-label">LUKULU RECORDINGS · MY ACCOUNT</p>
+              <strong>Music. Education. Technology.</strong>
             </div>
           </aside>
 
           <div className="auth-console">
             <p className="signal-label">
               <span>01</span>
-              <span>Student channel</span>
+              <span>Shared customer channel</span>
             </p>
             <GraduationCapIcon className="auth-console__icon" aria-hidden="true" />
-            <h1 id="student-login-title">Student login</h1>
+            <h1 id="student-login-title">Sign in to My Account</h1>
             <p>
-              Sign in with Google to open your Drive Studio Vault and Gmail threads, or use your
-              enrolled Supabase email link for membership billing.
+              Sign in with Google to open your Drive Studio Vault, Gmail threads, and submissions,
+              or use your enrolled Supabase email link for Store orders and Academy billing.
             </p>
 
             <div className="mt-5">
@@ -142,10 +142,10 @@ export function StudentLoginPage() {
                   <strong>Email magic-link login not configured</strong>
                   <p>
                     Supabase browser keys are not set in this environment. You can still sign in
-                    with Google above or preview the student portal.
+                    with Google above or preview the demo portal.
                   </p>
                   <Link to="/enquire?category=academy&service=billing-help">
-                    <MailIcon aria-hidden="true" /> Contact Academy support
+                    <MailIcon aria-hidden="true" /> Contact account support
                   </Link>
                 </div>
               </div>
@@ -162,7 +162,7 @@ export function StudentLoginPage() {
                     }}
                     autoComplete="email"
                     required
-                    placeholder="student@example.com"
+                    placeholder="you@example.com"
                   />
                 </label>
                 <button
@@ -193,8 +193,8 @@ export function StudentLoginPage() {
                       <div>
                         <strong>Sign-in unavailable</strong>
                         <p>{message}</p>
-                        <Link to="/enquire?category=academy&service=course-advice">
-                          Request student enrolment <ArrowRightIcon aria-hidden="true" />
+                        <Link to="/apply">
+                          Apply to Lukulu Academy <ArrowRightIcon aria-hidden="true" />
                         </Link>
                       </div>
                     </div>
@@ -208,7 +208,7 @@ export function StudentLoginPage() {
                 <EyeIcon aria-hidden="true" />
                 <span>
                   <strong>Preview before enrolling</strong>
-                  <small>Explore the full student portal with safe sample data.</small>
+                  <small>Explore the Academy student portal preview with sample data.</small>
                 </span>
               </div>
               <Link className="button button-quiet button-full" to="/student/demo">
@@ -218,10 +218,10 @@ export function StudentLoginPage() {
 
             <div className="auth-console__foot">
               <p>
-                <LockKeyholeIcon aria-hidden="true" /> Student access is verified after sign-in.
+                <LockKeyholeIcon aria-hidden="true" /> Access &amp; ownership verified server-side.
               </p>
-              <Link to="/student">
-                Already signed in? Open dashboard <ArrowRightIcon aria-hidden="true" />
+              <Link to="/account">
+                Already signed in? Open My Account <ArrowRightIcon aria-hidden="true" />
               </Link>
             </div>
           </div>

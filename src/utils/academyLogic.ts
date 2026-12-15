@@ -4,7 +4,13 @@ export type ProgrammeTrackId =
   | 'production-theory'
   | 'reason-certificate';
 
-export type PaymentPlanId = 'free-intro' | 'basic-149' | 'pro-349' | 'vip-999' | 'hourly-only';
+export type PaymentPlanId =
+  | 'free-intro'
+  | 'basic-149'
+  | 'pro-349'
+  | 'vip-999'
+  | 'hourly-only'
+  | 'proposed-10k-3month';
 
 export type GovernanceClassification =
   | 'confirmed_fact'
@@ -147,6 +153,7 @@ export const PAYMENT_PLANS: Array<{ id: PaymentPlanId; label: string; monthlyZar
   { id: 'basic-149', label: 'Basic Membership', monthlyZar: 149, note: 'Beginner courses and digital learning materials' },
   { id: 'pro-349', label: 'Pro Membership', monthlyZar: 349, note: 'All courses, live workshops and feedback' },
   { id: 'vip-999', label: 'VIP Membership', monthlyZar: 999, note: 'Full access plus direct mentorship' },
+  { id: 'proposed-10k-3month', label: 'Proposed 3-Month Flagship (R10,000 once-off)', monthlyZar: 0, note: 'FL Studio + Music Business bundle (proposed commercial package, confirmed on intake)' },
   { id: 'hourly-only', label: 'Hourly Live Lessons Only', monthlyZar: 0, note: `Pay per scheduled hour (R${HOURLY_LESSON_RATE_ZAR}/hr)` },
 ];
 

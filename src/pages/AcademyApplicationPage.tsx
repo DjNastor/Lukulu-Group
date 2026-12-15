@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowLeftIcon,
   BookOpenCheckIcon,
   GraduationCapIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
+  UserCircle2Icon,
 } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { DawSimulator } from '../components/DawSimulator';
 import { DocumentTitle } from '../components/DocumentTitle';
 import { Footer } from '../components/Footer';
@@ -66,8 +69,28 @@ function loadInitialState(): WorkspacePersistedState {
 }
 
 export function AcademyApplicationPage() {
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('application');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  const initialTab: WorkspaceTab =
+    tabParam === 'simulator' || tabParam === 'governance' ? tabParam : 'application';
+
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab);
   const [state, setState] = useState<WorkspacePersistedState>(() => loadInitialState());
+
+  useEffect(() => {
+    if (tabParam === 'simulator' || tabParam === 'governance' || tabParam === 'application') {
+      setActiveTab(tabParam);
+    }
+  }, [tabParam]);
+
+  const selectTab = (tab: WorkspaceTab) => {
+    setActiveTab(tab);
+    if (tab === 'application') {
+      setSearchParams({}, { replace: true });
+    } else {
+      setSearchParams({ tab }, { replace: true });
+    }
+  };
 
   useEffect(() => {
     try {
@@ -169,14 +192,14 @@ export function AcademyApplicationPage() {
   return (
     <>
       <DocumentTitle
-        title="Student Application & Offer Readiness"
+        title="Academy Intake & DAW Lab"
         description="Apply to Lukulu Academy, test interactive DAW Simulator exercises, and track genuine Google AI Student Offer verification governance."
       />
       <PageHero
         compact
-        eyebrow="Lukulu Academy · South Africa"
-        title="Student application & offer readiness"
-        description="Apply for FL Studio, Music Business, and Production Theory programmes, complete DAW Simulator exercises, and track genuine Google AI Student Offer eligibility governance."
+        eyebrow="Lukulu Recordings · Academy"
+        title="Student application & DAW lab"
+        description="Apply for FL Studio, Music Business, and Production Theory programmes, complete browser DAW Simulator exercises, and track student verification governance."
         aside={
           <div className="page-hero__route-note">
             <GraduationCapIcon aria-hidden="true" />
@@ -191,13 +214,27 @@ export function AcademyApplicationPage() {
 
       <section className="academy-apply-page signal-section section-pad" aria-label="Academy application workspace">
         <div className="page-shell">
+          <div className="division-subpanel mb-4 flex flex-wrap items-center justify-between gap-3">
+            <Link to="/academy" className="section-link">
+              <ArrowLeftIcon aria-hidden="true" /> Back to Academy overview
+            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/academy/dashboard" className="section-link">
+                <GraduationCapIcon aria-hidden="true" /> Open Student Dashboard
+              </Link>
+              <Link to="/account" className="section-link">
+                <UserCircle2Icon aria-hidden="true" /> View My Account
+              </Link>
+            </div>
+          </div>
+
           <div className="academy-workspace-tabs" role="tablist" aria-label="Academy workspace sections">
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'application'}
               className={`academy-workspace-tab ${activeTab === 'application' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('application')}
+              onClick={() => selectTab('application')}
             >
               <BookOpenCheckIcon aria-hidden="true" />
               <span>01. Student Application</span>
@@ -207,7 +244,7 @@ export function AcademyApplicationPage() {
               role="tab"
               aria-selected={activeTab === 'simulator'}
               className={`academy-workspace-tab ${activeTab === 'simulator' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('simulator')}
+              onClick={() => selectTab('simulator')}
             >
               <SlidersHorizontalIcon aria-hidden="true" />
               <span>02. DAW Simulator</span>
@@ -217,7 +254,7 @@ export function AcademyApplicationPage() {
               role="tab"
               aria-selected={activeTab === 'governance'}
               className={`academy-workspace-tab ${activeTab === 'governance' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('governance')}
+              onClick={() => selectTab('governance')}
             >
               <ShieldCheckIcon aria-hidden="true" />
               <span>03. Offer &amp; Governance</span>
@@ -233,8 +270,8 @@ export function AcademyApplicationPage() {
                 onApplicationSubmitted={handleApplicationSubmitted}
                 onResetApplication={handleResetApplication}
                 onAddAttendanceEntry={handleAddAttendance}
-                onOpenDawSimulator={() => setActiveTab('simulator')}
-                onOpenGovernance={() => setActiveTab('governance')}
+                onOpenDawSimulator={() => selectTab('simulator')}
+                onOpenGovernance={() => selectTab('governance')}
               />
             )}
 

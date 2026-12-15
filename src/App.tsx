@@ -7,6 +7,10 @@ import { EnquiryPage } from './pages/EnquiryPage';
 import { HomePage } from './pages/HomePage';
 import { NewsPage } from './pages/NewsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { RecordLabelPage } from './pages/RecordLabelPage';
+import { AcademyPage } from './pages/AcademyPage';
+import { AcademyDashboardPage } from './pages/AcademyDashboardPage';
+import { StorePage } from './pages/StorePage';
 import { StudentDashboardPage } from './pages/StudentDashboardPage';
 import { StudentLoginPage } from './pages/StudentLoginPage';
 import { AcademyApplicationPage } from './pages/AcademyApplicationPage';
@@ -42,6 +46,11 @@ function ApplicationRoutes() {
       <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/label" element={<RecordLabelPage />} />
+          <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/academy/dashboard" element={<AcademyDashboardPage />} />
+          <Route path="/store" element={<StorePage />} />
+          <Route path="/account" element={<StudentDashboardPage />} />
           <Route path="/apply" element={<AcademyApplicationPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/enquire" element={<EnquiryPage />} />

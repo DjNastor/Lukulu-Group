@@ -14,6 +14,7 @@ const fixedItems: CatalogItem[] = [
   ['plan_basic', 'Lukulu Academy - Basic membership', 'subscription', 'membership', 'subscribe', 'STRIPE_PRICE_PLAN_BASIC'],
   ['plan_pro', 'Lukulu Academy - Pro membership', 'subscription', 'membership', 'subscribe', 'STRIPE_PRICE_PLAN_PRO'],
   ['plan_vip', 'Lukulu Academy - VIP membership', 'subscription', 'membership', 'subscribe', 'STRIPE_PRICE_PLAN_VIP'],
+  ['academy_flagship_10k', 'Lukulu Academy - Complete Three-Month Programme', 'payment', 'membership', 'pay', 'STRIPE_PRICE_ACADEMY_FLAGSHIP_10K'],
   ['studio_recording', 'Vocal recording booking deposit', 'payment', 'studio', 'book', 'STRIPE_PRICE_STUDIO_RECORDING'],
   ['studio_mixing', 'Mixing service booking', 'payment', 'studio', 'book', 'STRIPE_PRICE_STUDIO_MIXING'],
   ['studio_mastering', 'Mastering service booking', 'payment', 'studio', 'book', 'STRIPE_PRICE_STUDIO_MASTERING'],

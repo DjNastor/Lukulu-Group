@@ -87,8 +87,8 @@ export function RemoteAcademySection() {
                 <Link to="/enquire?category=academy&service=course-advice" className="button button-primary">
                   Get course advice <ArrowRightIcon aria-hidden="true" />
                 </Link>
-                <Link to="/student/login" className="button button-quiet">
-                  Student login <LogInIcon aria-hidden="true" />
+                <Link to="/account" className="button button-quiet">
+                  My Account <LogInIcon aria-hidden="true" />
                 </Link>
               </div>
               <div className="academy-section__desk-note">
@@ -105,7 +105,7 @@ export function RemoteAcademySection() {
             <Reveal delay={0.08}>
               <div className="academy-section__signal-panel">
                 <div className="academy-section__panel-head">
-                  <span className="console-label">Lukulu Academy &amp; Recordings</span>
+                  <span className="console-label">Lukulu Recordings · Academy</span>
                   <span>Signal path / 03</span>
                 </div>
 
@@ -113,8 +113,8 @@ export function RemoteAcademySection() {
                   <figure className="academy-mark__figure">
                     <div className="academy-mark__image-frame">
                       <img
-                        src="/lukulu-brand-mark.webp"
-                        alt="Lukulu Academy and Recordings brand mark with a microphone, vinyl record and open book around Africa"
+                        src="/lar-brand-mark.webp"
+                        alt="Lukulu Recordings brand mark"
                         loading="lazy"
                         decoding="async"
                       />

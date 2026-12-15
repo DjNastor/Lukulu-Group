@@ -48,7 +48,7 @@ export function CheckoutNotice() {
           {success
             ? ` Payment status will be confirmed separately via webhook${
                 orderId ? ` (order ${orderId.slice(0, 8).toUpperCase()})` : ''
-              }; check your student dashboard once confirmed.`
+              }; check My Account once confirmed.`
             : ' Nothing was charged. You can return to any item whenever you are ready.'}
         </span>
       </p>

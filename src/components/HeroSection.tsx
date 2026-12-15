@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowDownIcon, ArrowUpRightIcon, Disc3Icon } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 
 const stats = [
+  { value: '03', label: 'Divisions' },
   { value: '14+', label: 'Courses' },
-  { value: '500+', label: 'Students' },
-  { value: '20+', label: 'Releases' },
+  { value: 'ZA', label: 'Ecosystem' },
 ];
 
 export function HeroSection() {
@@ -25,36 +25,37 @@ export function HeroSection() {
         >
           <div className="signal-label hero-signal">
             <span>00</span>
-            <span className="live-dot">Enrolment signal live</span>
+            <span className="live-dot">Lukulu Recordings · South Africa</span>
           </div>
           <h1 id="hero-title">
-            <span>Build your sound.</span>
-            <span className="hero-title-accent">Launch your career.</span>
-            <span>Release with purpose.</span>
+            <span>Music.</span>
+            <span className="hero-title-accent">Education.</span>
+            <span>Technology.</span>
           </h1>
           <p className="hero-lede">
-            Learn production, music business, and release strategy through practical projects, feedback, and a South African music ecosystem behind you.
+            Lukulu Recordings unites one connected Record Label, practical music production Academy,
+            and digital creative Store — built for artists and producers from first beat to release.
           </p>
           <div className="hero-actions">
-            <a href="#courses" className="button button-primary">
-              Start learning <ArrowDownIcon aria-hidden="true" />
+            <a href="#divisions" className="button button-primary">
+              Explore divisions <ArrowDownIcon aria-hidden="true" />
             </a>
-            <Link to="/apply" className="button button-quiet">
-              Apply &amp; DAW lab <ArrowUpRightIcon aria-hidden="true" />
+            <Link to="/academy" className="button button-quiet">
+              Open Academy <ArrowUpRightIcon aria-hidden="true" />
             </Link>
           </div>
         </motion.div>
 
         <motion.aside
           className="hero-console"
-          aria-label="Lukulu at a glance"
+          aria-label="Lukulu Recordings at a glance"
           initial={{ opacity: 0, x: 32 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="hero-logo-wrap">
-            <span className="console-label">LAR / SOUTH AFRICA</span>
-            <img src="/Lukulu_Logo.png" alt="Lukulu Academy & Recordings logo" />
+            <span className="console-label">LUKULU RECORDINGS / ZA</span>
+            <img src="/Lukulu_Logo.png" alt="Lukulu Recordings logo" />
             <Disc3Icon className="console-disc" aria-hidden="true" />
           </div>
           <div className="hero-waveform" aria-hidden="true">
@@ -70,7 +71,7 @@ export function HeroSection() {
               </div>
             ))}
           </div>
-          <p>Remote learning available across South Africa.</p>
+          <p>Record Label · Academy · Store · My Account</p>
         </motion.aside>
       </div>
     </section>

@@ -10,6 +10,8 @@ import checkoutHandler from './api/checkout.js';
 import billingPortalHandler from './api/billing-portal.js';
 import stripeWebhookHandler from './api/stripe-webhook.js';
 import applicationsHandler from './api/applications.js';
+import accountHandler from './api/account.js';
+import academyDashboardHandler from './api/academy-dashboard.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -61,6 +63,8 @@ async function startServer() {
   app.all('/api/checkout', (req, res) => void checkoutHandler(req, res));
   app.all('/api/billing-portal', (req, res) => void billingPortalHandler(req, res));
   app.all('/api/applications', (req, res) => void applicationsHandler(req, res));
+  app.all('/api/account', (req, res) => void accountHandler(req, res));
+  app.all('/api/academy-dashboard', (req, res) => void academyDashboardHandler(req, res));
 
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');

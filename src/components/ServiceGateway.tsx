@@ -1,29 +1,66 @@
-import { ArrowRightIcon, BookOpenIcon, Mic2Icon, RadioIcon } from 'lucide-react';
+import { ArrowRightIcon, Disc3Icon, GraduationCapIcon, ShoppingBagIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from './Reveal';
 
-const services = [
-  { number: '01', label: 'Learn', note: '14 practical courses in FL Studio, Cubase, Reason and music business.', explore: '#courses', icon: BookOpenIcon },
-  { number: '02', label: 'Create', note: 'Recording, mixing, mastering, beats and artwork.', explore: '/enquire?category=studio&service=recording', icon: Mic2Icon },
-  { number: '03', label: 'Release', note: 'Course help, release plans, label news and demo intake.', explore: '/enquire', icon: RadioIcon },
+const divisions = [
+  {
+    number: '01',
+    label: 'Record Label',
+    note: 'Catalogue releases, label news, publishing & distribution transparency, and curated demo submission.',
+    explore: '/label',
+    cta: 'Open Record Label',
+    icon: Disc3Icon,
+  },
+  {
+    number: '02',
+    label: 'Academy',
+    note: 'FL Studio production, Music Business, DAW Simulator practice lab, and structured student intake.',
+    explore: '/academy',
+    cta: 'Open Academy',
+    icon: GraduationCapIcon,
+  },
+  {
+    number: '03',
+    label: 'Store',
+    note: 'Licenced beats, sound packs, studio sessions, cover artwork, and production tools in one catalogue.',
+    explore: '/store',
+    cta: 'Open Store',
+    icon: ShoppingBagIcon,
+  },
 ] as const;
 
 export function ServiceGateway() {
   return (
-    <section id="services" className="service-gateway quick-paths section-paper" aria-labelledby="services-heading">
+    <section
+      id="divisions"
+      className="service-gateway quick-paths section-paper"
+      aria-labelledby="divisions-heading"
+    >
       <div className="page-shell">
         <Reveal className="service-gateway__head">
-          <p className="console-label">CHOOSE ONE PATH</p>
-          <h2 id="services-heading">What do you want to do?</h2>
-          <p>Start with the goal that matters now. You can explore everything else later.</p>
+          <p className="console-label">ONE COMPANY · THREE CONNECTED DIVISIONS</p>
+          <h2 id="divisions-heading">Choose a Lukulu Recordings division</h2>
+          <p>
+            Every artist release, educational cohort, and studio resource connects into one shared
+            customer account.
+          </p>
         </Reveal>
         <div className="quick-path-grid">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            const body = <><span className="quick-path__number">{service.number}</span><Icon aria-hidden="true" /><div><h3>{service.label}</h3><p>{service.note}</p></div><strong>{service.label === 'Release' ? 'Get help' : 'Open'} <ArrowRightIcon aria-hidden="true" /></strong></>;
+          {divisions.map((division, index) => {
+            const Icon = division.icon;
             return (
-              <Reveal key={service.label} delay={index * 0.05}>
-                {service.explore.startsWith('#') ? <a href={service.explore} className="quick-path">{body}</a> : <Link to={service.explore} className="quick-path">{body}</Link>}
+              <Reveal key={division.label} delay={index * 0.05}>
+                <Link to={division.explore} className="quick-path">
+                  <span className="quick-path__number">{division.number}</span>
+                  <Icon aria-hidden="true" />
+                  <div>
+                    <h3>{division.label}</h3>
+                    <p>{division.note}</p>
+                  </div>
+                  <strong>
+                    {division.cta} <ArrowRightIcon aria-hidden="true" />
+                  </strong>
+                </Link>
               </Reveal>
             );
           })}

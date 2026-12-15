@@ -13,6 +13,8 @@ import {
   ShieldAlertIcon,
   UserCheckIcon,
 } from 'lucide-react';
+import { getAuth } from 'firebase/auth';
+import { supabase } from '../lib/supabase';
 import {
   calculateProgrammePlan,
   HOURLY_LESSON_RATE_ZAR,
@@ -103,9 +105,19 @@ export function StudentApplicationForm({
     setIsSubmitting(true);
 
     try {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      try {
+        const { data } = supabase ? await supabase.auth.getSession() : { data: { session: null } };
+        const fbToken = await getAuth().currentUser?.getIdToken().catch(() => null);
+        const token = data.session?.access_token || fbToken;
+        if (token) headers.Authorization = `Bearer ${token}`;
+      } catch {
+        // Optional auth enrichment on application submit
+      }
+
       const response = await fetch('/api/applications', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(form),
       });
       const payload = (await response.json().catch(() => ({}))) as {
@@ -228,8 +240,11 @@ export function StudentApplicationForm({
             <div>
               <dt>Payment record</dt>
               <dd className="tabular-nums">
-                {submittedPlan.planLabel} · Estimated R{submittedPlan.estimatedTotalMonthlyZar}/mo ·{' '}
-                {submittedApplication.paymentStatus.replace('_', ' ')}
+                {submittedPlan.planLabel} ·{' '}
+                {submittedApplication.paymentPlan === 'proposed-10k-3month'
+                  ? `Proposed R${submittedPlan.baseMonthlyZar.toLocaleString('en-ZA')} (3 months)`
+                  : `Estimated R${submittedPlan.estimatedTotalMonthlyZar}/mo`}{' '}
+                · {submittedApplication.paymentStatus.replace('_', ' ')}
               </dd>
             </div>
           </dl>
@@ -567,7 +582,10 @@ export function StudentApplicationForm({
                   />
                   <div>
                     <strong className="tabular-nums">
-                      {plan.label} · R{plan.monthlyZar}/mo
+                      {plan.label} ·{' '}
+                      {plan.id === 'proposed-10k-3month'
+                        ? `R${plan.monthlyZar.toLocaleString('en-ZA')} / 3 months`
+                        : `R${plan.monthlyZar}/mo`}
                     </strong>
                     <small>{plan.note}</small>
                   </div>
@@ -660,7 +678,10 @@ export function StudentApplicationForm({
           <div>
             <dt>Membership base</dt>
             <dd className="tabular-nums">
-              {planSummary.planLabel} · R{planSummary.baseMonthlyZar}/mo
+              {planSummary.planLabel} ·{' '}
+              {form.paymentPlan === 'proposed-10k-3month'
+                ? `R${planSummary.baseMonthlyZar.toLocaleString('en-ZA')} / 3 months`
+                : `R${planSummary.baseMonthlyZar}/mo`}
             </dd>
           </div>
           <div>
@@ -672,9 +693,15 @@ export function StudentApplicationForm({
             </dd>
           </div>
           <div>
-            <dt>Estimated monthly total</dt>
+            <dt>
+              {form.paymentPlan === 'proposed-10k-3month'
+                ? 'Proposed package + hourly'
+                : 'Estimated monthly total'}
+            </dt>
             <dd className="tabular-nums academy-total-figure">
-              R{planSummary.estimatedTotalMonthlyZar} / month
+              {form.paymentPlan === 'proposed-10k-3month'
+                ? `R${planSummary.estimatedTotalMonthlyZar.toLocaleString('en-ZA')}`
+                : `R${planSummary.estimatedTotalMonthlyZar} / month`}
             </dd>
           </div>
         </dl>

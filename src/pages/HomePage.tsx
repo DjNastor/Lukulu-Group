@@ -9,7 +9,10 @@ import { DocumentTitle } from '../components/DocumentTitle';
 export function HomePage() {
   return (
     <>
-      <DocumentTitle title="Learn. Create. Release." description="Learn music production, finish a Reason 14 certificate, book studio services, licence beats and prepare your next release with Lukulu in South Africa." />
+      <DocumentTitle
+        title="Lukulu Recordings — Music. Education. Technology."
+        description="Lukulu Recordings unites a South African Record Label, practical music production Academy, and digital Store in one connected platform."
+      />
       <HeroSection />
       <ServiceGateway />
       <CoursesSection />

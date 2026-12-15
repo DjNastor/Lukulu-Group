@@ -87,6 +87,13 @@ export function DawSimulator({ completedExerciseIds, onCompleteExercise }: DawSi
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentStep, setCurrentStep] = useState<number>(-1);
   const [mutedAudio, setMutedAudio] = useState(false);
+  const [arrangementSlot, setArrangementSlot] = useState<'Intro' | 'Verse' | 'Drop' | 'Outro'>('Drop');
+  const [channelGains, setChannelGains] = useState<Record<DawTrackName, number>>({
+    kick: 85,
+    snare: 75,
+    hat: 65,
+    logDrum: 80,
+  });
   const [checkResult, setCheckResult] = useState<{
     passed: boolean;
     feedback: string[];
@@ -174,11 +181,12 @@ export function DawSimulator({ completedExerciseIds, onCompleteExercise }: DawSi
     <div className="academy-panel daw-simulator">
       <div className="academy-panel__head">
         <div>
-          <p className="console-label">PRACTICAL LAB · DAW SIMULATOR EXERCISES</p>
-          <h2>Interactive step sequencer &amp; production theory</h2>
+          <p className="console-label">LUKULU DAW SIMULATOR · EDUCATIONAL LAB</p>
+          <h2>Interactive step sequencer, mixer &amp; arrangement trainer</h2>
           <p>
-            Practice drum programming, syncopation, and chord identification directly in the
-            browser as part of Lukulu Academy&apos;s practical coursework.
+            Educational tool for practicing drum patterns, playlist arrangement sections, mixer
+            balance, and chord theory. This browser simulator is an Academy learning lab—it is not
+            FL Studio or a full commercial DAW audio engine.
           </p>
         </div>
         <div className="daw-status-readout tabular-nums">
@@ -213,7 +221,7 @@ export function DawSimulator({ completedExerciseIds, onCompleteExercise }: DawSi
         <div>
           <Music2Icon aria-hidden="true" />
           <div>
-            <strong>Exercise brief</strong>
+            <strong>Exercise brief · Playlist section: {arrangementSlot}</strong>
             <p>{exercise.objective}</p>
           </div>
         </div>
@@ -258,6 +266,50 @@ export function DawSimulator({ completedExerciseIds, onCompleteExercise }: DawSi
         </div>
       </div>
 
+      <div className="daw-concept-strip" aria-label="Playlist arrangement and mixer concept controls">
+        <div className="daw-arrangement-bar" role="group" aria-label="Playlist arrangement marker">
+          <span className="console-label">PLAYLIST ARRANGEMENT</span>
+          <div className="drive-vault__filters">
+            {(['Intro', 'Verse', 'Drop', 'Outro'] as const).map((slot) => (
+              <button
+                key={slot}
+                type="button"
+                className={`drive-vault__filter ${arrangementSlot === slot ? 'is-active' : ''}`}
+                onClick={() => setArrangementSlot(slot)}
+              >
+                {slot}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="daw-mixer-strip">
+          <span className="console-label">MIXER CHANNEL LEVELS (CONCEPT)</span>
+          <div className="daw-mixer-sliders tabular-nums">
+            {TRACK_LABELS.map((track) => (
+              <label key={track.id}>
+                <span>
+                  {track.short} {channelGains[track.id]}%
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={channelGains[track.id]}
+                  onChange={(e) =>
+                    setChannelGains((prev) => ({
+                      ...prev,
+                      [track.id]: Number(e.target.value),
+                    }))
+                  }
+                  aria-label={`${track.label} mixer level`}
+                />
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <div className="daw-grid-wrap" role="region" aria-label="16-step beat sequencer">
         <div className="daw-step-header">
           <span className="daw-track-col">Channel</span>
@@ -299,7 +351,7 @@ export function DawSimulator({ completedExerciseIds, onCompleteExercise }: DawSi
 
       <div className="daw-theory-check">
         <label>
-          <span>Music production theory check: {exercise.theoryPrompt}</span>
+          <span>Piano roll &amp; theory check: {exercise.theoryPrompt}</span>
           <select
             value={selectedChord}
             onChange={(e) => {
@@ -338,7 +390,7 @@ export function DawSimulator({ completedExerciseIds, onCompleteExercise }: DawSi
             {checkResult.passed ? (
               <p>
                 {exercise.title} passed pattern and theory checks at{' '}
-                <span className="tabular-nums">{bpm} BPM</span>.
+                <span className="tabular-nums">{bpm} BPM</span> ({arrangementSlot}).
               </p>
             ) : (
               <ul className="daw-feedback-list">
